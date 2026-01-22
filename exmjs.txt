@@ -1,0 +1,25 @@
+const express = require('express');
+const exmjs = express();
+
+
+exmjs.get("/user",(req, res, next)=>{
+    res.status(200).json({name:"mg mg",age:20, subject: "NodeJs"});
+} );
+exmjs.post("/user", (req,res,next)=>{
+    res.status(200).json({msg: "User Register Success"});
+});
+
+exmjs.patch("/user/:id/:name", (req,res,next)=>{
+    let id = req.params.id;
+    let name = req.params.name;
+    res.status(200).json({id,name});
+});
+
+exmjs.delete("/user/:id",(req,res,next)=>{
+    let id = req.params.id;
+    res.json({msg:"Delet user id: " + id})
+});
+
+
+
+exmjs.listen(3000, console.log("Server is running at port 300"));
